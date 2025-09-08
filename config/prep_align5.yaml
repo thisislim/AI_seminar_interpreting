@@ -1,0 +1,18 @@
+seq_len: 5
+npair: 1048576
+gap_penalty: -5
+
+nthreads: 8
+
+vocab_path: "config/vocab/align.json"
+out_dir: "data/align5/" # dir should end with "/"
+force_name: False
+
+save_json: True
+
+# data generating options
+exhaustive: False
+reverse: False
+varying_len: False
+joint: False # Generate (a1_j, a2_j) tokens jointly(simultaneously) in alignment.
+pad_between: False # If True, pads between components of the prompt for properly positioning special tokens.

@@ -1,0 +1,5 @@
+num_samples: 1000
+set_size: 5
+c_digit: 1
+t_digit: 1
+seed: 42
