@@ -213,21 +213,21 @@ def extract_decoded_seq_aln(prompt):
         tuple: (sequence1, sequence2, alignment1, alignment2) if valid, otherwise None.
     """
     # Extract the portion of the string between [BOS] and [EOS]
-    start = prompt.index("[BOS]") + len("[BOS]")
-    seq_end = prompt.index("[ALN]")
+    start = prompt.index("$") + len("$") if "$" in prompt else 0
+    seq_end = prompt.index(">")
     seqs = prompt[start:seq_end]
 
     # Split the content into its respective parts using [SEP]
-    seqs = seqs.split("[SEP]")
+    seqs = seqs.split(",")
 
     try:
-        aln_start = prompt.index("[ALN]") + len("[ALN]")
-        end = prompt.index("[EOS]") if "[EOS]" in prompt else len(prompt)
+        aln_start = prompt.index(">") + len(">")
+        end = prompt.rfind("$") if "$" in prompt else len(prompt)
         alns = prompt[aln_start:end]
 
-        sep_idx = [m.start() for m in re.finditer(r'\[SEP\]', alns)]
+        sep_idx = [m.start() for m in re.finditer(r',', alns)]
         if len(sep_idx) == 1:
-            alns = alns.split("[SEP]")
+            alns = alns.split(",")
         # HACK: for now, just return all the generated tokens as [a1, a2] when the model failed to align
         else:
             alns = [alns, alns]
